@@ -104,3 +104,19 @@
         margin-bottom: 30px;
     }
 }
+
+
+.plan-delivery {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    margin: 10px 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.plan-delivery i {
+    color: #ff8c00;
+    font-size: 15px;
+}
