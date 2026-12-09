@@ -345,7 +345,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
                      We’ll get back to you as soon as possible.
                     </p>
 
-                   
+                    <p class="form-disclaimer">
+                        Your message will open in WhatsApp.
+                        Please press Send in WhatsApp to submit your inquiry.
+                    </p>
 
                 </form>
 
@@ -391,6 +394,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     const serviceSelect = getField("service");
     const deliveryField = getField("delivery_days");
     let publishedServices = [];
+    const pricingInfo = document.createElement("p");
+    pricingInfo.id = "contact-service-pricing";
+    pricingInfo.className = "form-disclaimer";
+    pricingInfo.hidden = true;
+    if (deliveryField && deliveryField.closest(".form-group")) {
+        deliveryField.closest(".form-group").appendChild(pricingInfo);
+    }
 
     async function loadContactServices() {
         if (!window.supabaseClient) return;
@@ -398,7 +408,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         try {
             const { data, error } = await window.supabaseClient
                 .from("services")
-                .select("name, delivery_days")
+                .select("name, delivery_days, price, old_price, discount_percent")
                 .eq("published", true);
 
             if (error) throw error;
@@ -469,6 +479,28 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
             deliveryField.value = matchedService.delivery_days + " Days";
         } else {
             deliveryField.value = "Not specified";
+        }
+
+        if (pricingInfo) {
+            if (matchedService && (matchedService.price || matchedService.old_price || matchedService.discount_percent)) {
+                pricingInfo.replaceChildren(document.createTextNode("Service price: " + (matchedService.price || "Contact for pricing")));
+                if (matchedService.old_price) {
+                    pricingInfo.appendChild(document.createTextNode(" "));
+                    const oldPrice = document.createElement("del");
+                    oldPrice.textContent = matchedService.old_price;
+                    pricingInfo.appendChild(oldPrice);
+                }
+                if (matchedService.discount_percent) {
+                    pricingInfo.appendChild(document.createTextNode(" "));
+                    const discount = document.createElement("strong");
+                    discount.textContent = matchedService.discount_percent + "% OFF";
+                    pricingInfo.appendChild(discount);
+                }
+                pricingInfo.hidden = false;
+            } else {
+                pricingInfo.textContent = "";
+                pricingInfo.hidden = true;
+            }
         }
 
         saveDraft();
@@ -801,6 +833,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const plan = params.get("plan");
     const price = params.get("price");
+    const oldPrice = params.get("old_price");
+    const discountPercent = params.get("discount_percent");
     const features = params.get("features");
 
     const service = params.get("service");
@@ -811,7 +845,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (plan) {
         messageBox.value =
             "I'm interested in the " + plan + " Plan.\n" +
-            "Price: " + (price || "") + "\n\n" +
+            "Price: " + (price || "") +
+        (oldPrice ? "\nOld Price: " + oldPrice : "") +
+        (discountPercent ? "\nDiscount: " + discountPercent + "% OFF" : "") +
+        "\n\n" +
             "Plan Features:\n" + (features || "") +
             "\n\nMy Business Requirements:\n";
     
@@ -820,6 +857,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "Service: " + service +
         "\nCategory: " + (category || "") +
         "\nPrice: " + (price || "Contact for pricing") +
+        (oldPrice ? "\nOld Price: " + oldPrice : "") +
+        (discountPercent ? "\nDiscount: " + discountPercent + "% OFF" : "") +
         (note ? "\nNote: " + note : "") +
         "\n\nProject Details:\n" + (description || "") +
         "\n\nFeatures:\n" +
