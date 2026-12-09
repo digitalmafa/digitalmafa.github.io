@@ -173,15 +173,22 @@ function showServices() {
         title.textContent = service.name;
         const details = document.createElement("p");
         details.textContent = `${service.category} | ${formatRupeePrice(service.price) || "Price on request"} | Delivery: ${service.delivery_days ?? "Not set"} days`;
+        if (service.old_price || service.discount_percent) {
+            const offer = document.createElement("p");
+            offer.textContent = `Offer: ${service.old_price ? formatRupeePrice(service.old_price) + " → " : ""}${service.discount_percent ? service.discount_percent + "% OFF" : "Discount details"}`;
+            info.append(title, details, offer);
+        }
         const status = document.createElement("p");
         status.textContent = service.published ? "Published" : "Draft";
         if (service.note && service.note.trim()) {
             const note = document.createElement("p");
             note.textContent = "Note: " + service.note;
-            info.append(title, details, status, note);
+            info.append(status, note);
         } else {
-            info.append(title, details, status);
+            info.append(status);
         }
+        if (!info.contains(title)) info.prepend(title);
+        if (!info.contains(details)) title.insertAdjacentElement("afterend", details);
 
         const edit = document.createElement("button");
         edit.textContent = "Edit";
@@ -221,6 +228,8 @@ function startEdit(service) {
     document.getElementById("description").value = service.description || "";
     document.getElementById("note").value = service.note || "";
     document.getElementById("price").value = String(service.price || "").replace(/^(?:₹|INR\s*)+/i, "").trim();
+    document.getElementById("oldPrice").value = String(service.old_price || "").replace(/^(?:₹|INR\s*)+/i, "").trim();
+    document.getElementById("discountPercent").value = service.discount_percent ?? "";
     document.getElementById("deliveryDays").value = service.delivery_days ?? "";
     document.getElementById("features").value = (service.features || []).join("\n");
     document.getElementById("keywords").value = (service.keywords || []).join(", ");
@@ -274,6 +283,11 @@ form.addEventListener("submit", async (event) => {
         message.textContent = "Image must be under 10 MB.";
         return;
     }
+    const discountValue = document.getElementById("discountPercent").value;
+    if (discountValue !== "" && (!Number.isInteger(Number(discountValue)) || Number(discountValue) < 1 || Number(discountValue) > 99)) {
+        message.textContent = "Discount must be a whole number between 1 and 99.";
+        return;
+    }
 
     submitButton.disabled = true;
     submitButton.textContent = file ? "Uploading..." : "Saving...";
@@ -286,6 +300,10 @@ form.addEventListener("submit", async (event) => {
             description: document.getElementById("description").value.trim(),
             note: document.getElementById("note").value.trim() || null,
             price: formatRupeePrice(document.getElementById("price").value),
+            old_price: formatRupeePrice(document.getElementById("oldPrice").value) || null,
+            discount_percent: document.getElementById("discountPercent").value === ""
+                ? null
+                : Number(document.getElementById("discountPercent").value),
             delivery_days: Number(document.getElementById("deliveryDays").value),
             features: document.getElementById("features").value.split("\n").map(x => x.trim()).filter(Boolean),
             keywords: document.getElementById("keywords").value.split(",").map(x => x.trim()).filter(Boolean),
