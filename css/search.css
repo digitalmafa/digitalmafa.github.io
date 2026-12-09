@@ -1131,3 +1131,26 @@ body{
 .shop-card-body .view-details-btn {
     margin-top: 8px;
 }
+
+/* Optional service sale pricing */
+.shop-card-offer {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+.shop-card-old-price {
+    color: #777;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+.shop-card-discount {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 0.82em;
+    font-weight: 700;
+}
