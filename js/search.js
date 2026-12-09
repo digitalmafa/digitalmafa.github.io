@@ -2,6 +2,17 @@
     "use strict";
 const shopServices = [];
 
+function formatOfferPrice(service) {
+    const current = service.price || "Contact for pricing";
+    const hasOldPrice = Boolean(service.old_price);
+    const hasDiscount = Number.isFinite(Number(service.discount_percent)) && Number(service.discount_percent) > 0;
+    return {
+        current,
+        old: hasOldPrice ? service.old_price : "",
+        discount: hasDiscount ? Number(service.discount_percent) : null
+    };
+}
+
 // =====================================
 // DIGITALMAFA ADMIN SERVICES
 // =====================================
@@ -14,7 +25,7 @@ async function loadAdminServicesFromSupabase() {
         }
         const { data, error } = await window.supabaseClient
             .from("services")
-            .select("id, name, category, description, note, price, delivery_days, features, keywords, image, published, created_at")
+            .select("id, name, category, description, note, price, old_price, discount_percent, delivery_days, features, keywords, image, published, created_at")
             .eq("published", true)
             .order("created_at", { ascending: false });
         if (error) throw error;
@@ -272,9 +283,26 @@ note.hidden = !service.note;
 // Show service price
 const price = document.createElement("p");
 price.className = "shop-card-price";
-price.textContent = service.price
-    ? "Price: " + service.price
-    : "Price: Contact for pricing";
+const offerPrice = formatOfferPrice(service);
+price.textContent = "Price: " + offerPrice.current;
+if (offerPrice.old || offerPrice.discount) {
+    const offerWrap = document.createElement("div");
+    offerWrap.className = "shop-card-offer";
+    if (offerPrice.old) {
+        const oldPrice = document.createElement("del");
+        oldPrice.className = "shop-card-old-price";
+        oldPrice.textContent = offerPrice.old;
+        offerWrap.appendChild(oldPrice);
+    }
+    if (offerPrice.discount) {
+        const discount = document.createElement("span");
+        discount.className = "shop-card-discount";
+        discount.textContent = offerPrice.discount + "% OFF";
+        offerWrap.appendChild(discount);
+    }
+    price.appendChild(document.createElement("br"));
+    price.appendChild(offerWrap);
+}
 
 // Show service features
 const featuresList = document.createElement("ul");
@@ -321,9 +349,20 @@ if (service.delivery_days != null && service.delivery_days !== "") {
                     modalDescription.insertAdjacentElement("afterend", modalNote);
                 }
                 // Show service price in popup
-modalPrice.textContent = service.price
-    ? "Price: " + service.price
-    : "Price: Contact for pricing";
+modalPrice.replaceChildren();
+modalPrice.append(document.createTextNode("Price: " + offerPrice.current));
+if (offerPrice.old) {
+    const oldModalPrice = document.createElement("del");
+    oldModalPrice.className = "shop-card-old-price";
+    oldModalPrice.textContent = " " + offerPrice.old;
+    modalPrice.appendChild(oldModalPrice);
+}
+if (offerPrice.discount) {
+    const modalDiscount = document.createElement("span");
+    modalDiscount.className = "shop-card-discount";
+    modalDiscount.textContent = " " + offerPrice.discount + "% OFF";
+    modalPrice.appendChild(modalDiscount);
+}
 
 // Show service features in popup
 modalFeatures.replaceChildren();
@@ -340,6 +379,8 @@ modalFeatures.replaceChildren();
     description: service.description,
     note: service.note || "",
     price: service.price || "",
+    old_price: service.old_price || "",
+    discount_percent: service.discount_percent == null ? "" : String(service.discount_percent),
     features: (service.features || []).join("|")
 });
 
