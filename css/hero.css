@@ -1,57 +1,171 @@
-.hero {
-  width: 100%;
-  max-width: 1440px;
-  height: 600px;
-  margin: 0 auto;
 
-  background-image: url("../images/hero.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+/* =====================================
+   DigitalMAFA - FINAL HERO CAROUSEL
+===================================== */
 
-  display: flex;
-  align-items: center;
-  padding: 60px;
-  box-sizing: border-box;
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 600px;
+    min-height: 450px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #101827;
 }
 
-.hero-content {
-  max-width: 500px;
-  color: #222;
+/* HERO SLIDES */
+
+.hero-carousel .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 60px;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 12, 28, .82) 0%,
+            rgba(5, 12, 28, .55) 48%,
+            rgba(5, 12, 28, .12) 100%
+        ),
+        var(--hero-image);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .7s ease, visibility .7s ease;
+    z-index: 0;
 }
 
-.hero-content h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
+/* ACTIVE SLIDE */
+
+.hero-carousel .hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
 }
 
-.hero-content p {
-  font-size: 18px;
-  line-height: 1.6;
+/* HERO CONTENT */
+
+.hero-carousel .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    color: #fff;
 }
 
-.hero-content button {
-  padding: 14px 28px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+.hero-carousel .hero-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.12;
+    margin: 0 0 20px;
 }
 
-/* Mobile responsive */
+.hero-carousel .hero-content p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+/* CTA BUTTON */
+
+.hero-carousel .hero-cta {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.hero-carousel .hero-cta:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* NAVIGATION DOTS */
+
+.hero-carousel .hero-dots {
+    position: absolute;
+    z-index: 5;
+    left: 60px;
+    bottom: 26px;
+    display: flex;
+    gap: 10px;
+}
+
+.hero-carousel .hero-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+    cursor: pointer;
+}
+
+.hero-carousel .hero-dot.is-active {
+    width: 26px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* TABLET & MOBILE */
+
 @media (max-width: 768px) {
-  .hero {
-    height: 450px;
-    padding: 25px;
-    background-position: 65% center;
-  }
 
-  .hero-content {
-    max-width: 70%;
-  }
+    .hero-carousel {
+        height: 480px;
+        min-height: 450px;
+    }
 
-  .hero-content h1 {
-    font-size: 30px;
-  }
+    .hero-carousel .hero-slide {
+        padding: 25px;
+        padding-bottom: 60px;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(5, 12, 28, .82),
+                rgba(5, 12, 28, .35)
+            ),
+            var(--hero-image);
+
+        background-position: center;
+    }
+
+    .hero-carousel .hero-content {
+        max-width: 88%;
+    }
+
+    .hero-carousel .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-carousel .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-carousel .hero-dots {
+        left: 25px;
+        bottom: 20px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-carousel .hero-slide {
+        transition: none;
+    }
 }
