@@ -185,13 +185,136 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 </nav>
 
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>Grow Your Business With DigitalMAFA</h1>
-    <p>Make Ambitions Feel Achievable</p><br>
-     <a href="search.html"><button><b>Get Started</b></button></a>
+<section class="hero hero-carousel" aria-label="DigitalMAFA highlights">
+
+<!-- Slide 1 -->
+<div class="hero-slide is-active"
+style="background-image: linear-gradient(90deg, rgba(5,12,28,.75), rgba(5,12,28,.15)), url('images/hero.png');">
+    <div class="hero-content">
+      <h1>Grow Your Business With DigitalMAFA</h1>
+      <p>Make Ambitions Feel Achievable</p>
+      <a href="search.html" class="hero-cta">
+        <b>Get Started</b>
+      </a>
+    </div>
   </div>
+
+ <!-- Slide 2 -->
+<div class="hero-slide"
+style="background-image: linear-gradient(90deg, rgba(5,12,28,.75), rgba(5,12,28,.15)), url('images/SEO Growth Strategy Workspace.png');">
+   <div class="hero-content">
+      <h1>Improve Your Website Visibility</h1>
+      <p>Build a stronger online presence with smart SEO solutions.</p>
+      <a href="search.html" class="hero-cta">
+        <b>Explore SEO Services</b>
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+<div class="hero-slide"
+style="background-image: linear-gradient(90deg, rgba(5,12,28,.75), rgba(5,12,28,.15)), url('images/Social Media Marketing Growth Desk.png');">
+  <div class="hero-content">
+      <h1>Make Your Brand Stand Out</h1>
+      <p>Reach more people with creative social media marketing.</p>
+      <a href="search.html" class="hero-cta">
+        <b>Explore Services</b>
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+<div class="hero-slide"
+style="background-image: linear-gradient(90deg, rgba(5,12,28,.75), rgba(5,12,28,.15)), url('images/Modern Web Design Studio Workspace.png');">
+  <div class="hero-content">
+      <h1>Create a Website That Works for You</h1>
+      <p>Modern, responsive digital experiences for your business.</p>
+      <a href="search.html" class="hero-cta">
+        <b>Get Started</b>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation Dots -->
+  <div class="hero-dots" aria-label="Choose hero slide">
+    <button class="hero-dot is-active" type="button"
+      aria-label="Show slide 1" aria-current="true"></button>
+    <button class="hero-dot" type="button"
+      aria-label="Show slide 2"></button>
+    <button class="hero-dot" type="button"
+      aria-label="Show slide 3"></button>
+    <button class="hero-dot" type="button"
+      aria-label="Show slide 4"></button>
+  </div>
+
 </section>
+
+<script>
+(() => {
+  const carousel = document.querySelector('.hero-carousel');
+  if (!carousel) return;
+
+  const slides = [...carousel.querySelectorAll('.hero-slide')];
+  const dots = [...carousel.querySelectorAll('.hero-dot')];
+
+  let current = 0;
+  let timer = null;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle('is-active', active);
+
+      if (active) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function stopAutoSlide() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+
+    if (window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches) return;
+
+    timer = setInterval(() => {
+      showSlide(current + 1);
+    }, 5000);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      showSlide(i);
+      startAutoSlide();
+    });
+  });
+
+  carousel.addEventListener('mouseenter', stopAutoSlide);
+  carousel.addEventListener('mouseleave', startAutoSlide);
+  carousel.addEventListener('focusin', stopAutoSlide);
+  carousel.addEventListener('focusout', startAutoSlide);
+
+  showSlide(0);
+  startAutoSlide();
+})();
+</script>
+
 
 
 
