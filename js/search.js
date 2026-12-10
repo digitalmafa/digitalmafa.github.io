@@ -406,35 +406,22 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Short URL: only service name
-    const params = new URLSearchParams({
-        service: service.name
-    });
-
-    const shareURL =
-        new URL("search.html", window.location.href).href +
-        "?" + params.toString();
-
-    // Include the current price, old price, and discount in the shared message.
-    const shareOffer = formatOfferPrice(service);
-    const sharePriceLines = [
-        "Current Price: " + shareOffer.current
-    ];
-
-    if (shareOffer.old) {
-        sharePriceLines.push("Old Price: " + shareOffer.old);
-    }
-
-    if (shareOffer.discount) {
-        sharePriceLines.push("Discount: " + shareOffer.discount + "% OFF");
-    }
-
-    const shareText =
-        service.name + "\n\n" +
-        sharePriceLines.join("\n") +
-        "\n\n" +
-        "DigitalMAFA" + "\n" +
-        shareURL;
+    // Share complete service details; keep the service URL only once.
+    const offerPrice = formatOfferPrice(service);
+    const params = new URLSearchParams({ service: service.name });
+    const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
+    const shareDetails = [
+        service.name,
+        service.category ? "Category: " + service.category : "",
+        service.description || "",
+        "Current Price: " + offerPrice.current,
+        offerPrice.old ? "Old Price: " + offerPrice.old : "",
+        offerPrice.discount ? "Discount: " + offerPrice.discount + "% OFF" : "",
+        service.delivery_days ? "Delivery: " + service.delivery_days + " Days" : "",
+        service.note ? "Note: " + service.note : "",
+        (service.features || []).length ? "Features:\n- " + service.features.join("\n- ") : ""
+    ].filter(Boolean).join("\n\n");
+    const shareText = shareDetails + "\n\nDigitalMAFA\n" + shareURL;
 
     try {
 
@@ -445,7 +432,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.AndroidShare.share(
                 service.name + " | DigitalMAFA",
-                shareText,
+                shareDetails,
                 shareURL
             );
             return;
@@ -458,7 +445,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.DesktopShare.share(
                 service.name + " | DigitalMAFA",
-                shareText,
+                shareDetails,
                 shareURL
             );
             return;
@@ -468,7 +455,7 @@ shareBtn.addEventListener("click", async () => {
         if (navigator.share) {
             await navigator.share({
                 title: service.name + " | DigitalMAFA",
-                text: shareText,
+                text: shareDetails,
                 url: shareURL
             });
 
@@ -477,7 +464,7 @@ shareBtn.addEventListener("click", async () => {
             window.isSecureContext
         ) {
             await navigator.clipboard.writeText(shareText);
-            alert("Service details, pricing, discount, and link copied successfully!");
+            alert("Service title and link copied successfully!");
 
         } else {
             window.prompt(
@@ -1018,9 +1005,22 @@ function openSharedServicePopup() {
         modalDescription.insertAdjacentElement("afterend", delivery);
     }
 
-    modalPrice.textContent = matchedService.price
-        ? "Price: " + matchedService.price
-        : "Price: Contact for pricing";
+    // Show current price, crossed-out old price and discount in shared-link popup too.
+    const sharedOfferPrice = formatOfferPrice(matchedService);
+    modalPrice.replaceChildren();
+    modalPrice.append(document.createTextNode("Price: " + sharedOfferPrice.current));
+    if (sharedOfferPrice.old) {
+        const oldModalPrice = document.createElement("del");
+        oldModalPrice.className = "shop-card-old-price";
+        oldModalPrice.textContent = " " + sharedOfferPrice.old;
+        modalPrice.appendChild(oldModalPrice);
+    }
+    if (sharedOfferPrice.discount) {
+        const modalDiscount = document.createElement("span");
+        modalDiscount.className = "shop-card-discount";
+        modalDiscount.textContent = " " + sharedOfferPrice.discount + "% OFF";
+        modalPrice.appendChild(modalDiscount);
+    }
 
     modalFeatures.replaceChildren();
 
