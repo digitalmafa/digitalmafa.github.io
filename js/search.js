@@ -415,9 +415,25 @@ shareBtn.addEventListener("click", async () => {
         new URL("search.html", window.location.href).href +
         "?" + params.toString();
 
-    // Share title instead of description
+    // Include the current price, old price, and discount in the shared message.
+    const shareOffer = formatOfferPrice(service);
+    const sharePriceLines = [
+        "Current Price: " + shareOffer.current
+    ];
+
+    if (shareOffer.old) {
+        sharePriceLines.push("Old Price: " + shareOffer.old);
+    }
+
+    if (shareOffer.discount) {
+        sharePriceLines.push("Discount: " + shareOffer.discount + "% OFF");
+    }
+
     const shareText =
         service.name + "\n\n" +
+        sharePriceLines.join("\n") +
+        "\n\n" +
+        "DigitalMAFA" + "\n" +
         shareURL;
 
     try {
@@ -429,7 +445,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.AndroidShare.share(
                 service.name + " | DigitalMAFA",
-                service.name,
+                shareText,
                 shareURL
             );
             return;
@@ -442,7 +458,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.DesktopShare.share(
                 service.name + " | DigitalMAFA",
-                service.name,
+                shareText,
                 shareURL
             );
             return;
@@ -452,7 +468,7 @@ shareBtn.addEventListener("click", async () => {
         if (navigator.share) {
             await navigator.share({
                 title: service.name + " | DigitalMAFA",
-                text: service.name,
+                text: shareText,
                 url: shareURL
             });
 
@@ -461,7 +477,7 @@ shareBtn.addEventListener("click", async () => {
             window.isSecureContext
         ) {
             await navigator.clipboard.writeText(shareText);
-            alert("Service title and link copied successfully!");
+            alert("Service details, pricing, discount, and link copied successfully!");
 
         } else {
             window.prompt(
