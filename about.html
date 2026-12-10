@@ -65,6 +65,7 @@
 
 
 <!--CSS Styles-->
+<link href="css/social.css" rel="stylesheet">
 <link href="css/novbar.css" rel="stylesheet">
 <link href="css/hero.css" rel="stylesheet">
 <link href="css/about.css" rel="stylesheet">
@@ -361,6 +362,63 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
 
+<!-- =====================================
+     FLOATING SOCIAL MEDIA BUTTON
+===================================== -->
+
+<div class="social-share-widget">
+
+    <!-- MAIN BUTTON -->
+    <button class="social-main-btn"
+            id="socialToggle"
+            type="button"
+            aria-label="Open social media links"
+            aria-expanded="false">
+
+        <i class="fas fa-share-alt"></i>
+
+    </button>
+
+
+    <!-- SOCIAL MEDIA MENU -->
+    <div class="social-menu" id="mobileIcons">
+
+        <a href="https://www.facebook.com/digitalmafa"
+           class="facebook"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="www.instagram.com/digitalmafa"
+           class="instagram"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="www.youtube.com/@DigitalMAFA"
+           class="youtube"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="www.linkedin.com/in/digitalmafa"
+           class="linkedin"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Linkedin">
+            <i class="fab fa-linkedin"></i>
+        </a>
+
+    </div>
+
+</div>
+
 
 <script>
 document.getElementById("about-whatsapp-form")
@@ -520,6 +578,7 @@ document.getElementById("about-whatsapp-form")
 
 <script src="js/footer.js"></script>
 <script src="js/menu-bar.js"></script>
+<script src="js/social.js"></script>
 
 </body>
 </html>
