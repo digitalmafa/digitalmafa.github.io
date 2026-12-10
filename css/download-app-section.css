@@ -1,0 +1,202 @@
+/* =========================================================
+   DIGITALMAFA APP DOWNLOAD SECTION
+   Edit this file to change the section's colors, spacing,
+   typography, cards and mobile layout.
+   ========================================================= */
+.dm-app-download {
+    position: relative;
+    overflow: hidden;
+    margin: 55px auto;
+    padding: 76px 7%;
+    color: #f8fafc;
+    background: #101827;
+    font-family: inherit;
+}
+
+.dm-app-download::before,
+.dm-app-download::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.dm-app-download::before { width: 430px; height: 430px; right: -130px; top: -230px; }
+.dm-app-download::after { width: 300px; height: 300px; left: -170px; bottom: -190px; }
+
+.dm-app-download__container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    align-items: center;
+    gap: 55px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+.dm-app-download__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    color: #bfdbfe;
+    background: rgba(96,165,250,.13);
+    border: 1px solid rgba(147,197,253,.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.dm-app-download__content h2 {
+    margin: 20px 0 14px;
+    color: #fff;
+    font-size: clamp(30px, 4vw, 47px);
+    line-height: 1.12;
+    font-weight: 800;
+}
+.dm-app-download__content h2 span { color: #60a5fa; }
+.dm-app-download__description {
+    max-width: 590px;
+    margin: 0;
+    color: #c5d3e8;
+    font-size: 16px;
+    line-height: 1.75;
+}
+.dm-app-download__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 25px 0 28px;
+}
+.dm-app-download__feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2eaf7;
+    font-size: 13px;
+}
+.dm-app-download__feature i { color: #60a5fa; }
+
+.dm-app-download__device-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 690px;
+    padding: 18px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.16);
+    backdrop-filter: blur(10px);
+}
+.dm-app-download__device-icon {
+    display: grid;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    color: #fff;
+    background: #2563eb;
+    border-radius: 15px;
+    font-size: 21px;
+}
+.dm-app-download__device-copy { flex: 1 1 170px; min-width: 0; }
+.dm-app-download__device-label {
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.dm-app-download__device-copy h3 { margin: 4px 0; color: #fff; font-size: 19px; }
+.dm-app-download__device-copy p { margin: 0; color: #c5d3e8; font-size: 12px; line-height: 1.5; }
+.dm-app-download__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 20px;
+    color: #fff !important;
+    background: #2563eb;
+    border: 1px solid #3b82f6;
+    border-radius: 12px;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 800;
+    transition: transform .2s ease, background .2s ease;
+}
+.dm-app-download__button:hover { color: #fff !important; background: #1d4ed8; transform: translateY(-2px); }
+.dm-app-download__button.is-unavailable { background: #475569; border-color: #64748b; }
+.dm-app-download__help { margin: 13px 0 0; color: #b9c9df; font-size: 12px; }
+.dm-app-download__help a { color: #93c5fd; text-decoration: underline; }
+
+.dm-app-download__visual {
+    position: relative;
+    display: flex;
+    min-height: 330px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+.dm-app-download__glow {
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    background: #3b82f6;
+    border-radius: 50%;
+    opacity: .2;
+    filter: blur(65px);
+}
+.dm-app-download__app-icon {
+    display: grid;
+    width: 150px;
+    height: 150px;
+    place-items: center;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 36px;
+    box-shadow: 0 25px 65px rgba(0,0,0,.3);
+    transform: rotate(-7deg);
+}
+.dm-app-download__app-icon img { width: 105px; height: 105px; object-fit: contain; border-radius: 23px; }
+.dm-app-download__visual-name { margin-top: 25px; color: #fff; font-size: 27px; font-weight: 900; letter-spacing: -.7px; }
+.dm-app-download__visual-name span { color: #60a5fa; }
+.dm-app-download__visual-caption { margin-top: 5px; color: #c5d3e8; font-size: 12px; letter-spacing: .5px; }
+.dm-app-download__floating {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    color: #eaf2ff;
+    background: rgba(9,25,53,.85);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    font-size: 12px;
+    font-weight: 700;
+}
+.dm-app-download__floating i { color: #60a5fa; font-size: 17px; }
+.dm-app-download__floating--one { top: 35px; right: 0; }
+.dm-app-download__floating--two { bottom: 35px; left: 0; }
+
+@media (max-width: 760px) {
+    .dm-app-download { margin: 35px auto; padding: 52px 6%; }
+    .dm-app-download__container { grid-template-columns: 1fr; gap: 25px; }
+    .dm-app-download__visual { min-height: 270px; order: -1; }
+    .dm-app-download__app-icon { width: 120px; height: 120px; border-radius: 29px; }
+    .dm-app-download__app-icon img { width: 84px; height: 84px; }
+    .dm-app-download__floating--one { top: 20px; right: 3%; }
+    .dm-app-download__floating--two { bottom: 18px; left: 3%; }
+    .dm-app-download__device-card { align-items: flex-start; }
+    .dm-app-download__button { flex: 1 1 100%; width: 100%; }
+}
+@media (max-width: 420px) {
+    .dm-app-download__features { gap: 10px 14px; }
+    .dm-app-download__feature { font-size: 12px; }
+    .dm-app-download__device-card { padding: 14px; }
+}

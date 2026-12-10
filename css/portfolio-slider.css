@@ -1,0 +1,56 @@
+/* =========================================================
+   DIGITALMAFA WEBSITE PORTFOLIO
+   Edit colors, spacing and card styles in this file.
+   ========================================================= */
+.dm-portfolio {
+    --portfolio-bg: #f5f7fb;
+    --portfolio-ink: #101827;
+    --portfolio-blue: #2563eb;
+    background: var(--portfolio-bg);
+    color: var(--portfolio-ink);
+    padding: 76px 22px 82px;
+    overflow: hidden;
+}
+.dm-portfolio__container { width: min(1160px, 100%); margin: 0 auto; }
+.dm-portfolio__heading { text-align: center; margin: 0 auto 38px; max-width: 680px; }
+.dm-portfolio__eyebrow { display: inline-block; color: var(--portfolio-blue); font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+.dm-portfolio__heading h2 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; font-weight: 800; }
+.dm-portfolio__heading p { margin: 0; color: #64748b; font-size: 15px; line-height: 1.7; }
+.dm-portfolio__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.dm-portfolio__card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #e5eaf2; border-radius: 18px; box-shadow: 0 12px 32px rgba(15, 23, 42, .07); transition: transform .25s ease, box-shadow .25s ease; }
+.dm-portfolio__card:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(15, 23, 42, .12); }
+.dm-portfolio__preview { position: relative; display: block; height: 230px; overflow: hidden; background: #e8eef8; text-decoration: none; }
+.dm-portfolio__preview iframe { position: absolute; inset: 0; width: 1280px; height: 820px; border: 0; transform: scale(.28); transform-origin: top left; pointer-events: none; background: white; }
+.dm-portfolio__placeholder { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; color: white; }
+.dm-portfolio__placeholder--peeplio { background: linear-gradient(135deg, #171c48, #5b5be8); }
+.dm-portfolio__placeholder--digitalmafa { background: linear-gradient(135deg, #101827, #1e4b91); }
+.dm-portfolio__placeholder--hellocourse { background: linear-gradient(135deg, #123b50, #16a6a0); }
+.dm-portfolio__mock-logo { font-size: 30px; font-weight: 900; letter-spacing: -.8px; }
+.dm-portfolio__mock-logo span { color: #60a5fa; }
+.dm-portfolio__mock-line { display: block; width: 58%; height: 8px; border-radius: 20px; background: rgba(255,255,255,.78); }
+.dm-portfolio__mock-line--short { width: 38%; opacity: .5; }
+.dm-portfolio__mock-pill { margin-top: 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 30px; padding: 7px 15px; font-size: 11px; font-weight: 700; }
+.dm-portfolio__preview-label { position: absolute; right: 13px; bottom: 13px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 30px; color: #fff; background: rgba(16,24,39,.88); font-size: 11px; font-weight: 700; }
+.dm-portfolio__info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; }
+.dm-portfolio__number { color: #2563eb; font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
+.dm-portfolio__info h3 { margin: 5px 0 4px; font-size: 20px; }
+.dm-portfolio__info p { margin: 0; color: #64748b; font-size: 12px; }
+.dm-portfolio__link { flex-shrink: 0; color: #2563eb; font-size: 11px; font-weight: 800; text-decoration: none; }
+.dm-portfolio__link i { margin-left: 4px; transition: transform .2s ease; }
+.dm-portfolio__link:hover i { transform: translateX(4px); }
+@media (max-width: 850px) {
+    .dm-portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dm-portfolio__card:last-child { grid-column: 1 / -1; max-width: calc(50% - 12px); width: 100%; justify-self: center; }
+}
+@media (max-width: 600px) {
+    .dm-portfolio { padding: 54px 16px 60px; }
+    .dm-portfolio__heading { margin-bottom: 26px; }
+    .dm-portfolio__grid { display: flex; gap: 16px; overflow-x: auto; padding: 0 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .dm-portfolio__card { flex: 0 0 min(86%, 340px); scroll-snap-align: center; }
+    .dm-portfolio__card:last-child { max-width: none; }
+    .dm-portfolio__preview { height: 205px; }
+    .dm-portfolio__info { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dm-portfolio__card, .dm-portfolio__link i { transition: none; }
+}
