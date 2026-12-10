@@ -1,0 +1,175 @@
+
+/* ==========================================
+   SOCIAL MEDIA FLOATING BUTTON
+========================================== */
+
+.social-share-widget {
+
+    position: fixed;
+    right: 25px;
+    bottom: 30px;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 10px;
+
+    z-index: 99999;
+}
+
+
+/* MAIN BUTTON - BOTTOM */
+
+.social-main-btn {
+
+    width: 55px;
+    height: 55px;
+
+    border: none;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:#2563eb;;
+    color: #fff;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.20);
+
+    transition: .3s;
+}
+
+
+/* BUTTON HOVER */
+
+.social-main-btn:hover {
+    transform: scale(1.08);
+}
+
+
+/* SOCIAL ICON MENU - ABOVE BUTTON */
+
+.social-menu {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    pointer-events: none;
+
+    transition: .3s ease;
+}
+
+
+/* SHOW ACCOUNTS */
+
+.social-menu.show {
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+}
+
+
+/* SOCIAL ICON LINKS */
+
+.social-menu a {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #fff;
+    font-size: 22px;
+
+    text-decoration: none;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+
+    transition: .3s;
+}
+
+
+/* HOVER EFFECT */
+
+.social-menu a:hover {
+    transform: scale(1.10);
+}
+
+
+/* SOCIAL BRAND COLORS */
+
+.facebook {
+    background: #1877F2;
+}
+
+.instagram {
+    background: #E1306C;
+}
+
+.youtube {
+    background: #FF0000;
+}
+
+.telegram {
+    background: #229ED9;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .social-share-widget {
+        right: 18px;
+        bottom: 75px;
+    }
+
+    .social-main-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+
+.social-menu a {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #fff;
+    font-size: 22px;
+
+    text-decoration: none;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+
+    transition: .3s;
+}
+}
