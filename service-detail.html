@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details | DigitalMAFA</title>
+  <meta name="description" content="Explore service details and connect with DigitalMAFA.">
+  <link rel="icon" href="images/Logo.ico">
+  <link rel="stylesheet" href="css/latest-service-detail.css">
+</head>
+<body>
+  <main class="service-detail-page">
+    <a class="back-link" href="index.html">← Back to Home</a>
+    <section class="service-detail-card" aria-live="polite">
+      <p class="detail-eyebrow">DIGITALMAFA SERVICE</p>
+      <div id="serviceDetailContent" class="detail-content">
+        <p class="detail-status">Loading service details…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Supabase client and the same public configuration used by the homepage/admin -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/service-detail.js"></script>
+</body>
+</html>
