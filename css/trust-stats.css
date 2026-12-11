@@ -1,0 +1,33 @@
+/* =====================================================
+   DIGITALMAFA TRUST & STATS SECTION
+   Easy edits: colors, spacing, cards and typography here.
+   Background matches Why Choose: #101827
+===================================================== */
+.dm-trust-stats {
+  --stats-bg: #101827;
+  --stats-blue: #8EBBFF;
+  --stats-text: #ffffff;
+  --stats-muted: #CBD5E1;
+  --stats-border: #334155;
+  background: var(--stats-bg);
+  color: var(--stats-text);
+  padding: 68px 20px;
+  font-family: Arial, sans-serif;
+}
+.dm-trust-stats__inner { max-width: 1150px; margin: 0 auto; }
+.dm-trust-stats__intro { max-width: 720px; margin-bottom: 34px; }
+.dm-trust-stats__eyebrow { color: var(--stats-blue); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+.dm-trust-stats__intro h2 { font-size: clamp(27px, 4vw, 42px); line-height: 1.2; margin: 14px 0; }
+.dm-trust-stats__intro h2 span { color: var(--stats-blue); }
+.dm-trust-stats__intro p { color: var(--stats-muted); line-height: 1.75; font-size: 15px; max-width: 620px; }
+.dm-trust-stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dm-trust-stats__item { padding: 23px 20px; border: 1px solid var(--stats-border); border-radius: 14px; background: rgba(255,255,255,.025); transition: transform .25s, border-color .25s, background .25s; }
+.dm-trust-stats__item:hover { transform: translateY(-4px); border-color: var(--stats-blue); background: rgba(255,255,255,.055); }
+.dm-trust-stats__icon { display: flex; width: 43px; height: 43px; align-items: center; justify-content: center; color: var(--stats-blue); background: #1D2B42; border-radius: 11px; font-size: 18px; margin-bottom: 18px; }
+.dm-trust-stats__item strong { display: block; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; margin-bottom: 7px; }
+.dm-trust-stats__item > span:not(.dm-trust-stats__icon) { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.dm-trust-stats__item small { display: block; color: var(--stats-muted); font-size: 12px; line-height: 1.5; }
+.dm-trust-stats__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 12px 19px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; transition: background .2s, transform .2s; }
+.dm-trust-stats__cta:hover { background: #1d4ed8; transform: translateY(-2px); }
+@media (max-width: 850px) { .dm-trust-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .dm-trust-stats { padding: 48px 16px; } .dm-trust-stats__grid { gap: 11px; } .dm-trust-stats__item { padding: 18px 15px; } .dm-trust-stats__item strong { font-size: 21px; } }

@@ -1,0 +1,74 @@
+/* DigitalMAFA Service Details page — easy to customize */
+:root {
+  --detail-accent: #6c4df6;
+  --detail-accent-dark: #5034d4;
+  --detail-text: #171923;
+  --detail-muted: #686b78;
+  --detail-border: #e9e7f1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--detail-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.service-detail-page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--detail-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.service-detail-card {
+  overflow: hidden;
+  border: 1px solid var(--detail-border);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 50px rgba(28, 20, 60, .08);
+}
+.detail-eyebrow {
+  margin: 0;
+  padding: 26px 32px 0;
+  color: var(--detail-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.detail-content { padding: 22px 32px 34px; }
+.detail-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  margin: 0 0 26px;
+  border-radius: 15px;
+  background: #f4f2fb;
+}
+.detail-content h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+.detail-category { display: inline-block; margin-bottom: 16px; padding: 7px 12px; border-radius: 30px; background: #f0edff; color: var(--detail-accent-dark); font-size: 13px; font-weight: 700; }
+.detail-description { color: var(--detail-muted); font-size: 16px; line-height: 1.8; white-space: pre-line; }
+.detail-price { margin: 20px 0; font-size: 24px; font-weight: 800; }
+.detail-contact {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: var(--detail-accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+.detail-contact:hover { background: var(--detail-accent-dark); transform: translateY(-2px); }
+.detail-status { color: var(--detail-muted); line-height: 1.6; }
+@media (max-width: 600px) {
+  .service-detail-page { padding-top: 22px; }
+  .detail-eyebrow { padding: 22px 20px 0; }
+  .detail-content { padding: 18px 20px 26px; }
+  .detail-image { max-height: 260px; }
+}
