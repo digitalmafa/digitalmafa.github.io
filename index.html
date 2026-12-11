@@ -111,6 +111,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/latest-services.css"><link rel="stylesheet" href="css/trust-stats.css">
 </head>
 
 <body>
@@ -325,6 +326,7 @@ style="background-image: linear-gradient(90deg, rgba(5,12,28,.75), rgba(5,12,28,
 
 <br><br>
 
+
   <h1 style="text-align: center;"><b>OUR SERVICES</b></h1><br>
  
  <div class="container">
@@ -370,9 +372,83 @@ Increase your brand's reach on Facebook, Instagram, and other platforms.</p>
       <p>Stay connected with customers through targeted emails and increase repeat business.
 </p>
     </div>
-
   </div>
+
+<!-- DIGITALMAFA QUICK TRUST & SERVICE STATS | Easy to edit in index.html -->
+<section class="dm-trust-stats" aria-label="DigitalMAFA service highlights">
+  <div class="dm-trust-stats__inner">
+    <div class="dm-trust-stats__intro">
+      <span class="dm-trust-stats__eyebrow">DIGITAL SUPPORT & SOLUTIONS</span>
+      <h2>Good ideas deserve <span>great digital growth.</span></h2>
+      <p>Explore our services, get guidance, and find the right digital solution for your business.</p>
+    </div>
+
+    <div class="dm-trust-stats__grid">
+      <article class="dm-trust-stats__item">
+        <span class="dm-trust-stats__icon"><i class="fa-solid fa-layer-group"></i></span>
+        <strong id="dmTotalServices">—</strong>
+        <span>Published Services</span>
+        <small>Live service count</small>
+      </article>
+      <article class="dm-trust-stats__item">
+        <span class="dm-trust-stats__icon"><i class="fa-solid fa-headset"></i></span>
+        <strong>24/7</strong>
+        <span>Online Enquiry</span>
+        <small>Send us a message anytime</small>
+      </article>
+      <article class="dm-trust-stats__item">
+        <span class="dm-trust-stats__icon"><i class="fa-solid fa-bullseye"></i></span>
+        <strong>Goal-Focused</strong>
+        <span>Smart Digital Strategy</span>
+        <small>Solutions around your goals</small>
+      </article>
+      <article class="dm-trust-stats__item">
+        <span class="dm-trust-stats__icon"><i class="fa-solid fa-sliders"></i></span>
+        <strong>Made for You</strong>
+        <span>Flexible Solutions</span>
+        <small>Choose what fits your business</small>
+      </article>
+    </div>
+
+    <a class="dm-trust-stats__cta" href="search.html">Explore All Services <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+
 <br>
+
+
+<!-- =====================================
+     LATEST SERVICES - ADMIN CONNECTED
+     Placed directly above the OUR SERVICES section
+===================================== -->
+<section class="dm-latest-services" aria-labelledby="dmLatestTitle">
+  <div class="dm-latest-wrap">
+    <div class="dm-latest-heading">
+      <div>
+        
+       <b><h2 class="dm-latest-title" id="dmLatestTitle">Latest Services</h2></b>
+        <p class="dm-latest-subtitle">Explore our newest digital solutions, added and published by our admin.</p>
+      </div>
+      <div class="dm-latest-controls" aria-label="Scroll services">
+        <button class="dm-latest-arrow" id="dmLatestPrev" type="button" aria-label="Scroll services left">‹</button>
+        <button class="dm-latest-arrow" id="dmLatestNext" type="button" aria-label="Scroll services right">›</button>
+      </div>
+    </div>
+    <div class="dm-latest-track" id="dmLatestTrack" aria-live="polite"></div>
+    <p class="dm-latest-status" id="dmLatestStatus">Loading latest services…</p>
+    <div class="dm-latest-more-wrap">
+      <button class="dm-latest-more" id="dmLatestMore" type="button" hidden>More Services <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Supabase public client + same project config used by admin -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/latest-services.js"></script>\n<script src="js/trust-stats.js"></script>
+
+
 
 <section class="why-section">
     <div class="why-container">
