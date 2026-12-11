@@ -949,14 +949,16 @@ const sharedServiceName = sharedParams.get("service");
 
 function openSharedServicePopup() {
     const sharedParams = new URLSearchParams(window.location.search);
+    const sharedServiceId = sharedParams.get("serviceId");
     const sharedServiceName = sharedParams.get("service");
 
-    if (!sharedServiceName) return;
+    if (!sharedServiceId && !sharedServiceName) return;
 
-    const matchedService = shopServices.find(
-        service =>
-            service.name.trim().toLowerCase() ===
-            sharedServiceName.trim().toLowerCase()
+    // Prefer the unique database ID. Keep the old service-name URL working too.
+    const matchedService = shopServices.find(service =>
+        sharedServiceId
+            ? String(service.id) === String(sharedServiceId)
+            : service.name.trim().toLowerCase() === sharedServiceName.trim().toLowerCase()
     );
 
     if (!matchedService) {
@@ -1044,5 +1046,4 @@ function openSharedServicePopup() {
 
 
 })();
-
 
