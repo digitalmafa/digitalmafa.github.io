@@ -894,6 +894,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const category = params.get("category");
     const description = params.get("description");
     const note = params.get("note");
+    const deliveryDays = params.get("delivery_days");
 
     if (plan) {
         messageBox.value =
@@ -912,6 +913,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "\nPrice: " + (price || "Contact for pricing") +
         (oldPrice ? "\nOld Price: " + oldPrice : "") +
         (discountPercent ? "\nDiscount: " + discountPercent + "% OFF" : "") +
+        (deliveryDays ? "\nDelivery Time: " + deliveryDays + " Days" : "") +
         (note ? "\nNote: " + note : "") +
         "\n\nProject Details:\n" + (description || "") +
         "\n\nFeatures:\n" +
