@@ -333,3 +333,60 @@
         transition: none;
     }
 }
+/* Service selector search: kept inside the existing Service Interested In field. */
+.contact-service-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.contact-service-search {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-service-picker select[size]:not([size="1"]) {
+    height: auto;
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.contact-service-full-details {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.06);
+    color: inherit;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.contact-service-full-details[hidden] {
+    display: none;
+}
+
+
+/* CONTACT SEARCH AND WHATSAPP MESSAGE */
+.contact-service-search {
+    min-height: 44px;
+}
+
+.contact-service-picker select {
+    cursor: pointer;
+}
+
+.contact-service-full-details {
+    overflow-wrap: anywhere;
+}
+
+#message {
+    min-height: 190px;
+    white-space: pre-wrap;
+}
+
+.contact-item a:hover {
+    text-decoration: underline !important;
+}
