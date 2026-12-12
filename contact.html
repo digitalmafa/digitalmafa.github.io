@@ -946,54 +946,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     </div>
 </footer>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const params = new URLSearchParams(window.location.search);
-    const messageBox = document.getElementById("message");
+<!-- Service selection no longer auto-fills the optional question/message box. -->
 
-    if (!messageBox) return;
-
-    const plan = params.get("plan");
-    const price = params.get("price");
-    const oldPrice = params.get("old_price");
-    const discountPercent = params.get("discount_percent");
-    const features = params.get("features");
-
-    const service = params.get("service");
-    const category = params.get("category");
-    const description = params.get("description");
-    const note = params.get("note");
-    const deliveryDays = params.get("delivery_days");
-
-    if (plan) {
-        messageBox.value =
-            "I'm interested in the " + plan + " Plan.\n" +
-            "Price: " + (price || "") +
-        (oldPrice ? "\nOld Price: " + oldPrice : "") +
-        (discountPercent ? "\nDiscount: " + discountPercent + "% OFF" : "") +
-        "\n\n" +
-            "Plan Features:\n" + (features || "") +
-            "\n\nMy Business Requirements:\n";
-    
-} else if (service) {
-    messageBox.value =
-        "Service: " + service +
-        "\nCategory: " + (category || "") +
-        "\nPrice: " + (price || "Contact for pricing") +
-        (oldPrice ? "\nOld Price: " + oldPrice : "") +
-        (discountPercent ? "\nDiscount: " + discountPercent + "% OFF" : "") +
-        (deliveryDays ? "\nDelivery Time: " + deliveryDays + " Days" : "") +
-        (note ? "\nNote: " + note : "") +
-        "\n\nProject Details:\n" + (description || "") +
-        "\n\nFeatures:\n" +
-        (features
-            ? features.split("|").map(feature => "- " + feature).join("\n")
-            : "Please confirm service features.") +
-        "\n\nMy Requirements:\n";
-}
-
-});
-</script>
 
 <script src="js/footer.js"></script>
 <script src="js/menu-bar.js"></script>
