@@ -406,9 +406,26 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Share complete service details; keep the service URL only once.
+    // Share the complete service information inside the URL.
+    // This lets visitors open Contact with the same details, even if
+    // they arrive from a shared link on another device or browser.
     const offerPrice = formatOfferPrice(service);
-    const params = new URLSearchParams({ service: service.name });
+    const params = new URLSearchParams({
+        service: service.name || "",
+        serviceId: service.id == null ? "" : String(service.id),
+        category: service.category || "",
+        description: service.description || "",
+        note: service.note || "",
+        price: service.price == null ? "" : String(service.price),
+        old_price: service.old_price == null ? "" : String(service.old_price),
+        discount_percent: service.discount_percent == null
+            ? ""
+            : String(service.discount_percent),
+        delivery_days: service.delivery_days == null
+            ? ""
+            : String(service.delivery_days),
+        features: (service.features || []).join("|")
+    });
     const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
     const shareDetails = [
         service.name,
@@ -1032,10 +1049,21 @@ function openSharedServicePopup() {
         modalFeatures.appendChild(item);
     });
 
+    // Pass the complete service information to contact.html.
     const params = new URLSearchParams({
-        service: matchedService.name,
-        category: matchedService.category,
-        description: matchedService.description
+        service: matchedService.name || "",
+        category: matchedService.category || "",
+        description: matchedService.description || "",
+        note: matchedService.note || "",
+        price: matchedService.price || "",
+        old_price: matchedService.old_price || "",
+        discount_percent: matchedService.discount_percent == null
+            ? ""
+            : String(matchedService.discount_percent),
+        delivery_days: matchedService.delivery_days == null
+            ? ""
+            : String(matchedService.delivery_days),
+        features: (matchedService.features || []).join("|")
     });
 
     modalContactBtn.href = "contact.html?" + params.toString();
