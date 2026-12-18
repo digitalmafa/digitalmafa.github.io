@@ -406,26 +406,9 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Share the complete service information inside the URL.
-    // This lets visitors open Contact with the same details, even if
-    // they arrive from a shared link on another device or browser.
+    // Share complete service details; keep the service URL only once.
     const offerPrice = formatOfferPrice(service);
-    const params = new URLSearchParams({
-        service: service.name || "",
-        serviceId: service.id == null ? "" : String(service.id),
-        category: service.category || "",
-        description: service.description || "",
-        note: service.note || "",
-        price: service.price == null ? "" : String(service.price),
-        old_price: service.old_price == null ? "" : String(service.old_price),
-        discount_percent: service.discount_percent == null
-            ? ""
-            : String(service.discount_percent),
-        delivery_days: service.delivery_days == null
-            ? ""
-            : String(service.delivery_days),
-        features: (service.features || []).join("|")
-    });
+    const params = new URLSearchParams({ service: service.name });
     const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
     const shareDetails = [
         service.name,
