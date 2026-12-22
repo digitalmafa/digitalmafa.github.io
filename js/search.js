@@ -406,39 +406,19 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Share the complete service information inside the URL.
-    // This lets visitors open Contact with the same details, even if
-    // they arrive from a shared link on another device or browser.
-    const offerPrice = formatOfferPrice(service);
+    // Short URL: only service name
     const params = new URLSearchParams({
-        service: service.name || "",
-        serviceId: service.id == null ? "" : String(service.id),
-        category: service.category || "",
-        description: service.description || "",
-        note: service.note || "",
-        price: service.price == null ? "" : String(service.price),
-        old_price: service.old_price == null ? "" : String(service.old_price),
-        discount_percent: service.discount_percent == null
-            ? ""
-            : String(service.discount_percent),
-        delivery_days: service.delivery_days == null
-            ? ""
-            : String(service.delivery_days),
-        features: (service.features || []).join("|")
+        service: service.name
     });
-    const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
-    const shareDetails = [
-        service.name,
-        service.category ? "Category: " + service.category : "",
-        service.description || "",
-        "Current Price: " + offerPrice.current,
-        offerPrice.old ? "Old Price: " + offerPrice.old : "",
-        offerPrice.discount ? "Discount: " + offerPrice.discount + "% OFF" : "",
-        service.delivery_days ? "Delivery: " + service.delivery_days + " Days" : "",
-        service.note ? "Note: " + service.note : "",
-        (service.features || []).length ? "Features:\n- " + service.features.join("\n- ") : ""
-    ].filter(Boolean).join("\n\n");
-    const shareText = shareDetails + "\n\nDigitalMAFA\n" + shareURL;
+
+    const shareURL =
+        new URL("search.html", window.location.href).href +
+        "?" + params.toString();
+
+    // Share title instead of description
+    const shareText =
+        service.name + "\n\n" +
+        shareURL;
 
     try {
 
@@ -449,7 +429,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.AndroidShare.share(
                 service.name + " | DigitalMAFA",
-                shareDetails,
+                service.name,
                 shareURL
             );
             return;
@@ -462,7 +442,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.DesktopShare.share(
                 service.name + " | DigitalMAFA",
-                shareDetails,
+                service.name,
                 shareURL
             );
             return;
@@ -472,7 +452,7 @@ shareBtn.addEventListener("click", async () => {
         if (navigator.share) {
             await navigator.share({
                 title: service.name + " | DigitalMAFA",
-                text: shareDetails,
+                text: service.name,
                 url: shareURL
             });
 
@@ -966,16 +946,14 @@ const sharedServiceName = sharedParams.get("service");
 
 function openSharedServicePopup() {
     const sharedParams = new URLSearchParams(window.location.search);
-    const sharedServiceId = sharedParams.get("serviceId");
     const sharedServiceName = sharedParams.get("service");
 
-    if (!sharedServiceId && !sharedServiceName) return;
+    if (!sharedServiceName) return;
 
-    // Prefer the unique database ID. Keep the old service-name URL working too.
-    const matchedService = shopServices.find(service =>
-        sharedServiceId
-            ? String(service.id) === String(sharedServiceId)
-            : service.name.trim().toLowerCase() === sharedServiceName.trim().toLowerCase()
+    const matchedService = shopServices.find(
+        service =>
+            service.name.trim().toLowerCase() ===
+            sharedServiceName.trim().toLowerCase()
     );
 
     if (!matchedService) {
@@ -1024,22 +1002,9 @@ function openSharedServicePopup() {
         modalDescription.insertAdjacentElement("afterend", delivery);
     }
 
-    // Show current price, crossed-out old price and discount in shared-link popup too.
-    const sharedOfferPrice = formatOfferPrice(matchedService);
-    modalPrice.replaceChildren();
-    modalPrice.append(document.createTextNode("Price: " + sharedOfferPrice.current));
-    if (sharedOfferPrice.old) {
-        const oldModalPrice = document.createElement("del");
-        oldModalPrice.className = "shop-card-old-price";
-        oldModalPrice.textContent = " " + sharedOfferPrice.old;
-        modalPrice.appendChild(oldModalPrice);
-    }
-    if (sharedOfferPrice.discount) {
-        const modalDiscount = document.createElement("span");
-        modalDiscount.className = "shop-card-discount";
-        modalDiscount.textContent = " " + sharedOfferPrice.discount + "% OFF";
-        modalPrice.appendChild(modalDiscount);
-    }
+    modalPrice.textContent = matchedService.price
+        ? "Price: " + matchedService.price
+        : "Price: Contact for pricing";
 
     modalFeatures.replaceChildren();
 
@@ -1049,21 +1014,10 @@ function openSharedServicePopup() {
         modalFeatures.appendChild(item);
     });
 
-    // Pass the complete service information to contact.html.
     const params = new URLSearchParams({
-        service: matchedService.name || "",
-        category: matchedService.category || "",
-        description: matchedService.description || "",
-        note: matchedService.note || "",
-        price: matchedService.price || "",
-        old_price: matchedService.old_price || "",
-        discount_percent: matchedService.discount_percent == null
-            ? ""
-            : String(matchedService.discount_percent),
-        delivery_days: matchedService.delivery_days == null
-            ? ""
-            : String(matchedService.delivery_days),
-        features: (matchedService.features || []).join("|")
+        service: matchedService.name,
+        category: matchedService.category,
+        description: matchedService.description
     });
 
     modalContactBtn.href = "contact.html?" + params.toString();
@@ -1074,4 +1028,5 @@ function openSharedServicePopup() {
 
 
 })();
+
 
