@@ -400,10 +400,14 @@ modalContactBtn.href = "contact.html?" + params.toString();
 const shareBtn = document.createElement("button");
 shareBtn.type = "button";
 shareBtn.className = "share-service-btn";
-shareBtn.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
+
+shareBtn.innerHTML =
+    '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
+
 shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
+
     const params = new URLSearchParams({
         service: service.name
     });
@@ -413,58 +417,47 @@ shareBtn.addEventListener("click", async () => {
         window.location.href
     ).href + "?" + params.toString();
 
-    const shareDetails = service.name;
-    const shareText = service.name + "\n\nDigitalMAFA\n" + shareURL;
-
     try {
-        if (
-            window.AndroidShare &&
-            typeof window.AndroidShare.share === "function"
-        ) {
-            window.AndroidShare.share(
-                service.name + " | DigitalMAFA",
-                shareDetails,
-                shareURL
-            );
-            return;
-        }
 
-        if (
-            window.DesktopShare &&
-            typeof window.DesktopShare.share === "function"
-        ) {
-            window.DesktopShare.share(
-                service.name + " | DigitalMAFA",
-                shareDetails,
-                shareURL
-            );
-            return;
-        }
-
+        // Share only the URL, without title or extra text
         if (navigator.share) {
+
             await navigator.share({
-                title: service.name + " | DigitalMAFA",
-                text: shareDetails,
                 url: shareURL
             });
+
         } else if (
             navigator.clipboard &&
             window.isSecureContext
         ) {
-            await navigator.clipboard.writeText(shareText);
-            alert("Service name and link copied successfully!");
+
+            // Copy only the clean website URL
+            await navigator.clipboard.writeText(shareURL);
+
+            alert("Website link copied successfully!");
+
         } else {
+
+            // Fallback: show only the URL
             window.prompt(
-                "Copy this service link:",
-                shareText
+                "Copy website link:",
+                shareURL
             );
+
         }
+
     } catch (error) {
+
         if (error.name !== "AbortError") {
+
             console.error("Unable to share service:", error);
+
             alert("Unable to share right now. Please try again.");
+
         }
+
     }
+
 });
 
 
