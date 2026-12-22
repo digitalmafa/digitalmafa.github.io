@@ -406,30 +406,11 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Share the complete service information inside the URL.
-    // This lets visitors open Contact with the same details, even if
-    // they arrive from a shared link on another device or browser.
-    const offerPrice = formatOfferPrice(service);
-    const params = new URLSearchParams({
-        service: service.name || "",
-        serviceId: service.id == null ? "" : String(service.id),
-        category: service.category || "",
-        description: service.description || "",
-        note: service.note || "",
-        price: service.price == null ? "" : String(service.price),
-        old_price: service.old_price == null ? "" : String(service.old_price),
-        discount_percent: service.discount_percent == null
-            ? ""
-            : String(service.discount_percent),
-        delivery_days: service.delivery_days == null
-            ? ""
-            : String(service.delivery_days),
-        features: (service.features || []).join("|")
-    });
-    const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
-    // Share only the service title and link; do not include the full details.
-    const shareDetails = service.name || "View this service on DigitalMAFA";
-    const shareText = shareDetails + "\n\nDigitalMAFA\n" + shareURL;
+    // Share only the service ID in the URL so it stays short.
+    // WhatsApp message contains the title and a clean link, not full details.
+    const shareURL = new URL("search.html", window.location.href).href + "?serviceId=" + encodeURIComponent(String(service.id || ""));
+    const shareDetails = service.name || "";
+    const shareText = (service.name || "Service") + "\nDigitalMAFA\n" + shareURL;
 
     try {
 
