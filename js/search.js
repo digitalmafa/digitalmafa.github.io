@@ -406,19 +406,22 @@ shareBtn.setAttribute("aria-label", "Share " + service.name);
 
 shareBtn.addEventListener("click", async () => {
 
-    // Short URL: only service name
-    const params = new URLSearchParams({
-        service: service.name
-    });
-
-    const shareURL =
-        new URL("search.html", window.location.href).href +
-        "?" + params.toString();
-
-    // Share title instead of description
-    const shareText =
-        service.name + "\n\n" +
-        shareURL;
+    // Share complete service details; keep the service URL only once.
+    const offerPrice = formatOfferPrice(service);
+    const params = new URLSearchParams({ service: service.name });
+    const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
+    const shareDetails = [
+        service.name,
+        service.category ? "Category: " + service.category : "",
+        service.description || "",
+        "Current Price: " + offerPrice.current,
+        offerPrice.old ? "Old Price: " + offerPrice.old : "",
+        offerPrice.discount ? "Discount: " + offerPrice.discount + "% OFF" : "",
+        service.delivery_days ? "Delivery: " + service.delivery_days + " Days" : "",
+        service.note ? "Note: " + service.note : "",
+        (service.features || []).length ? "Features:\n- " + service.features.join("\n- ") : ""
+    ].filter(Boolean).join("\n\n");
+    const shareText = shareDetails + "\n\nDigitalMAFA\n" + shareURL;
 
     try {
 
@@ -429,7 +432,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.AndroidShare.share(
                 service.name + " | DigitalMAFA",
-                service.name,
+                shareDetails,
                 shareURL
             );
             return;
@@ -442,7 +445,7 @@ shareBtn.addEventListener("click", async () => {
         ) {
             window.DesktopShare.share(
                 service.name + " | DigitalMAFA",
-                service.name,
+                shareDetails,
                 shareURL
             );
             return;
@@ -452,7 +455,7 @@ shareBtn.addEventListener("click", async () => {
         if (navigator.share) {
             await navigator.share({
                 title: service.name + " | DigitalMAFA",
-                text: service.name,
+                text: shareDetails,
                 url: shareURL
             });
 
@@ -946,14 +949,16 @@ const sharedServiceName = sharedParams.get("service");
 
 function openSharedServicePopup() {
     const sharedParams = new URLSearchParams(window.location.search);
+    const sharedServiceId = sharedParams.get("serviceId");
     const sharedServiceName = sharedParams.get("service");
 
-    if (!sharedServiceName) return;
+    if (!sharedServiceId && !sharedServiceName) return;
 
-    const matchedService = shopServices.find(
-        service =>
-            service.name.trim().toLowerCase() ===
-            sharedServiceName.trim().toLowerCase()
+    // Prefer the unique database ID. Keep the old service-name URL working too.
+    const matchedService = shopServices.find(service =>
+        sharedServiceId
+            ? String(service.id) === String(sharedServiceId)
+            : service.name.trim().toLowerCase() === sharedServiceName.trim().toLowerCase()
     );
 
     if (!matchedService) {
@@ -1002,9 +1007,22 @@ function openSharedServicePopup() {
         modalDescription.insertAdjacentElement("afterend", delivery);
     }
 
-    modalPrice.textContent = matchedService.price
-        ? "Price: " + matchedService.price
-        : "Price: Contact for pricing";
+    // Show current price, crossed-out old price and discount in shared-link popup too.
+    const sharedOfferPrice = formatOfferPrice(matchedService);
+    modalPrice.replaceChildren();
+    modalPrice.append(document.createTextNode("Price: " + sharedOfferPrice.current));
+    if (sharedOfferPrice.old) {
+        const oldModalPrice = document.createElement("del");
+        oldModalPrice.className = "shop-card-old-price";
+        oldModalPrice.textContent = " " + sharedOfferPrice.old;
+        modalPrice.appendChild(oldModalPrice);
+    }
+    if (sharedOfferPrice.discount) {
+        const modalDiscount = document.createElement("span");
+        modalDiscount.className = "shop-card-discount";
+        modalDiscount.textContent = " " + sharedOfferPrice.discount + "% OFF";
+        modalPrice.appendChild(modalDiscount);
+    }
 
     modalFeatures.replaceChildren();
 
@@ -1014,10 +1032,21 @@ function openSharedServicePopup() {
         modalFeatures.appendChild(item);
     });
 
+    // Pass the complete service information to contact.html.
     const params = new URLSearchParams({
-        service: matchedService.name,
-        category: matchedService.category,
-        description: matchedService.description
+        service: matchedService.name || "",
+        category: matchedService.category || "",
+        description: matchedService.description || "",
+        note: matchedService.note || "",
+        price: matchedService.price || "",
+        old_price: matchedService.old_price || "",
+        discount_percent: matchedService.discount_percent == null
+            ? ""
+            : String(matchedService.discount_percent),
+        delivery_days: matchedService.delivery_days == null
+            ? ""
+            : String(matchedService.delivery_days),
+        features: (matchedService.features || []).join("|")
     });
 
     modalContactBtn.href = "contact.html?" + params.toString();
@@ -1028,5 +1057,3 @@ function openSharedServicePopup() {
 
 
 })();
-
-
