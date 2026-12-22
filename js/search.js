@@ -394,35 +394,68 @@ modalContactBtn.href = "contact.html?" + params.toString();
             });
 
             
-
-
-
 const shareBtn = document.createElement("button");
 shareBtn.type = "button";
-shareBtn.className = "share-service-btn";
 
-shareBtn.innerHTML =
-    '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
+shareBtn.className = "share-service-btn";
+shareBtn.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
 
 shareBtn.setAttribute("aria-label", "Share " + service.name);
 
+
+
 shareBtn.addEventListener("click", async () => {
 
-    const params = new URLSearchParams({
-        service: service.name
-    });
-
-    const shareURL = new URL(
-        "search.html",
-        window.location.href
-    ).href + "?" + params.toString();
+    // Share complete service details; keep the service URL only once.
+    const offerPrice = formatOfferPrice(service);
+    const params = new URLSearchParams({ service: service.name });
+    const shareURL = new URL("search.html", window.location.href).href + "?" + params.toString();
+    const shareDetails = [
+        service.name,
+        service.category ? "Category: " + service.category : "",
+        service.description || "",
+        "Current Price: " + offerPrice.current,
+        offerPrice.old ? "Old Price: " + offerPrice.old : "",
+        offerPrice.discount ? "Discount: " + offerPrice.discount + "% OFF" : "",
+        service.delivery_days ? "Delivery: " + service.delivery_days + " Days" : "",
+        service.note ? "Note: " + service.note : "",
+        (service.features || []).length ? "Features:\n- " + service.features.join("\n- ") : ""
+    ].filter(Boolean).join("\n\n");
+    const shareText = shareDetails + "\n\nDigitalMAFA\n" + shareURL;
 
     try {
 
-        // Share only the URL, without title or extra text
-        if (navigator.share) {
+        // Android app sharing
+        if (
+            window.AndroidShare &&
+            typeof window.AndroidShare.share === "function"
+        ) {
+            window.AndroidShare.share(
+                service.name + " | DigitalMAFA",
+                shareDetails,
+                shareURL
+            );
+            return;
+        }
 
+        // Desktop app sharing
+        if (
+            window.DesktopShare &&
+            typeof window.DesktopShare.share === "function"
+        ) {
+            window.DesktopShare.share(
+                service.name + " | DigitalMAFA",
+                shareDetails,
+                shareURL
+            );
+            return;
+        }
+
+        // Mobile browser sharing
+        if (navigator.share) {
             await navigator.share({
+                title: service.name + " | DigitalMAFA",
+                text: shareDetails,
                 url: shareURL
             });
 
@@ -430,34 +463,22 @@ shareBtn.addEventListener("click", async () => {
             navigator.clipboard &&
             window.isSecureContext
         ) {
-
-            // Copy only the clean website URL
-            await navigator.clipboard.writeText(shareURL);
-
-            alert("Website link copied successfully!");
+            await navigator.clipboard.writeText(shareText);
+            alert("Service title and link copied successfully!");
 
         } else {
-
-            // Fallback: show only the URL
             window.prompt(
-                "Copy website link:",
-                shareURL
+                "Copy this service link:",
+                shareText
             );
-
         }
 
     } catch (error) {
-
         if (error.name !== "AbortError") {
-
             console.error("Unable to share service:", error);
-
             alert("Unable to share right now. Please try again.");
-
         }
-
     }
-
 });
 
 
